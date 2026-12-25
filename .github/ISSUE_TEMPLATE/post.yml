@@ -1,0 +1,37 @@
+name: New post
+description: Publish a space discovery on the website
+title: "Post: "
+body:
+  - type: markdown
+    attributes:
+      value: Fill in English, Khmer or both, with a title and a story in at least one language. The post goes live a minute or two after you press Create.
+  - type: input
+    id: te
+    attributes: {label: Title in English}
+  - type: input
+    id: tk
+    attributes: {label: Title in Khmer}
+  - type: textarea
+    id: be
+    attributes: {label: Story in English, description: "Leave an empty line between paragraphs. Start a line with ## for a heading."}
+  - type: textarea
+    id: bk
+    attributes: {label: Story in Khmer}
+  - type: input
+    id: yt
+    attributes: {label: YouTube link, placeholder: "https://youtu.be/..."}
+  - type: dropdown
+    id: topic
+    attributes:
+      label: Topic
+      options: ["Universe, ចក្រវាល", "Solar System, ប្រព័ន្ធព្រះអាទិត្យ", "Night sky, មេឃពេលយប់", "Missions, បេសកកម្មអវកាស"]
+      default: 0
+  - type: dropdown
+    id: art
+    attributes:
+      label: Cover art
+      options: [Galaxy, Black hole, Dark matter, Sunlight, Mars, Eclipse, Meteors, Rocket]
+      default: 0
+  - type: textarea
+    id: photo
+    attributes: {label: Your own cover photo, description: "Optional. Drag one JPG, PNG or WebP picture here. It replaces the cover art."}

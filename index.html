@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VichDiscovery</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Space stories in Khmer and English from the VichDiscovery YouTube channel.">
+<meta property="og:title" content="VichDiscovery">
+<meta property="og:description" content="Space stories in Khmer and English.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Kantumruy+Pro:wght@400;600&family=Koulen&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#07191d;--deep:#041013;--mid:#0f3239;--line:#2a525a;--ink:#eef5f0;--soft:#a9c4c4;--hot:#ff6b47;--on:#1d0903}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 "Kantumruy Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display","Koulen",Impact,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+html:lang(km) :is(h1,h2,h3):lang(km){font-family:"Koulen","Kantumruy Pro",sans-serif;font-weight:400;line-height:1.4}
+h2{font-size:clamp(34px,5vw,50px)}
+p{margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+[hidden]{display:none!important}
+.band{padding:clamp(44px,6vw,84px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 20px;border:1px solid var(--line);border-radius:6px;background:transparent;text-decoration:none;font-weight:600}
+.btn:hover{border-color:var(--ink)}
+.btn.hot{background:var(--hot);border-color:var(--hot);color:var(--on)}
+.btn.hot:hover{background:#ff8465}
+.btn:disabled{opacity:.55;cursor:default}
+
+header{position:sticky;top:0;z-index:5;background:var(--deep)}
+header .in{display:flex;align-items:center;gap:6px 22px;min-height:64px;padding:8px max(5vw,16px);max-width:none}
+.logo{font:800 27px/1 "Big Shoulders Display",Impact,sans-serif;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:22px}
+nav a{text-decoration:none;padding:9px 0}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+header .btn{min-height:44px;padding:6px 14px}
+
+#hero{position:relative;height:clamp(590px,86vh,760px);overflow:hidden;background:#051519}
+#hero .btn:not(.hot){background:#051519cc;border-color:#7fa6a8}
+#hero svg{position:absolute;inset:0;width:100%;height:100%}
+#hero .txt{position:relative;padding:clamp(36px,7vh,84px) max(5vw,16px)}
+#hero .txt>*{max-width:560px}
+#hero h1{font-size:clamp(42px,6vw,52px)}
+#hero p{margin:14px 0 24px;font-size:18px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:900px){#hero{height:clamp(690px,88vh,780px)}#hero svg{width:auto;height:86%;aspect-ratio:12/7;inset:auto auto 0 50%;transform:translateX(-70.8%);-webkit-mask-image:linear-gradient(#0000,#000 28%);mask-image:linear-gradient(#0000,#000 28%)}}
+
+#sky{background:var(--hot);color:var(--on)}
+#sky :focus-visible{outline-color:var(--on)}
+#events{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:30px}
+.ev{border-top:2px solid var(--on);padding-top:16px}
+.ev b{display:block;font:800 clamp(60px,8vw,96px)/.95 "Big Shoulders Display",Impact,sans-serif}
+.ev h3{font-size:27px;margin:14px 0 4px}
+.ev time{font-weight:600}
+.ev p{margin-top:8px}
+@media(max-width:760px){#events{grid-template-columns:1fr;gap:30px}}
+
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 30px}
+.tools input{flex:1 1 220px}
+input,select,textarea{width:100%;min-height:46px;padding:9px 14px;background:var(--deep);border:1px solid #54808a;border-radius:6px}
+input::placeholder,textarea::placeholder{color:#8fadaf}
+.chip{min-height:46px;padding:6px 16px;border-radius:6px;border:1px solid var(--line);background:none}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--deep);font-weight:600}
+#grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:36px 24px}
+.card{grid-column:span 2;text-decoration:none;display:block}
+.card.big{grid-column:span 3}
+.pic{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:6px;background:var(--mid)}
+.pic svg,.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card h3{font-size:27px;margin:14px 0 6px}
+.card.big h3{font-size:36px}
+.card:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.meta{color:var(--soft);font-size:15px}
+.card p{color:var(--soft);margin-top:6px}
+@media(max-width:860px){.card,.card.big{grid-column:span 3}.card.big h3{font-size:27px}}
+@media(max-width:560px){.card,.card.big{grid-column:span 6}}
+
+#about{background:var(--mid)}
+#about .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px 60px;align-items:start}
+#about p+p{margin-top:14px}
+#about .row{margin-top:24px}
+@media(max-width:760px){#about .in{grid-template-columns:1fr}}
+footer{background:var(--deep);padding:32px max(5vw,16px);color:var(--soft);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+
+#post .cover{height:clamp(260px,46vw,540px);position:relative;overflow:hidden;background:var(--mid)}
+#post .cover svg,#post .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#post .txt{max-width:720px;margin:auto;padding:36px 16px 70px}
+#post h1{font-size:clamp(36px,6vw,52px);margin:12px 0 10px}
+#post h2{font-size:30px;margin:34px 0 8px}
+#video{margin-top:24px;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden}#video iframe{width:100%;height:100%;border:0}
+#body p{margin-top:16px;overflow-wrap:anywhere}
+#post .row{margin-top:28px}
+
+@media(max-width:620px){
+ header .in{flex-wrap:wrap}nav{order:9;width:100%;justify-content:space-between}html{scroll-padding-top:124px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a class="logo" href="#top">VichDiscovery</a>
+  <nav><a href="#stories" data-t="stories">Stories</a><a href="#sky" data-t="skyNav">Sky events</a><a href="#about" data-t="aboutNav">About</a></nav>
+  <button class="btn" id="lang">ខ្មែរ</button>
+</div></header>
+
+<main id="home">
+  <section id="hero"><svg id="scene" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Meteors and the Milky Way over Angkor Wat"></svg>
+    <div class="txt">
+      <h1 data-t="h1">Discover the universe from Cambodia</h1>
+      <p data-t="intro">Black holes, dark matter, Mars and the next big eclipse: space stories in Khmer and English.</p>
+      <div class="row"><a class="btn hot" href="https://www.youtube.com/@VichDiscovery?sub_confirmation=1" data-t="sub">Subscribe on YouTube</a><a class="btn" href="#stories" data-t="read">Read the stories</a></div>
+    </div>
+  </section>
+  <section class="band" id="stories"><div class="in">
+    <h2 data-t="latest">Latest discoveries</h2>
+    <div class="tools"><input id="q" type="search" aria-label="Search stories"><span class="row" id="chips"></span></div>
+    <div id="grid"></div><p id="none" hidden data-t="none">No stories match. Try another word or topic.</p>
+  </div></section>
+  <section class="band" id="sky"><div class="in">
+    <h2 data-t="skyH">Coming up in the sky</h2><div id="events"></div>
+  </div></section>
+  <section class="band" id="about"><div class="in">
+    <h2 data-t="aboutH">Big questions, told simply</h2>
+    <div><p data-t="about1">VichDiscovery is a YouTube channel about space and science. It makes longer documentaries in Khmer and one-minute Shorts in English.</p>
+      <p data-t="about2">Visuals are computer visualizations and are often not to scale. Some videos use AI-made images and AI narration. Image and data sources are listed under each video.</p>
+      <div class="row"><a class="btn" href="https://www.youtube.com/@VichDiscovery/videos" data-t="docs">Documentaries</a><a class="btn" href="https://www.youtube.com/@VichDiscovery/shorts">Shorts</a></div></div>
+  </div></section>
+</main>
+
+<main id="post" hidden><div class="cover" id="cover"></div><article class="txt">
+  <a href="#stories" data-t="back">Back to all stories</a>
+  <h1 id="pt"></h1><p class="meta" id="pm"></p><div id="video" hidden></div><div id="body"></div>
+  <div class="row"><a class="btn hot" id="watch" data-t="watch">Watch on YouTube</a><button class="btn" id="copy" data-t="copy">Copy link</button></div>
+</article></main>
+
+<footer><div class="in"><span>VichDiscovery</span><a href="https://www.youtube.com/@VichDiscovery">youtube.com/@VichDiscovery</a></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}},del(k){try{localStorage.removeItem(k)}catch{}}};
+
+/* ---------- words ---------- */
+const en={};document.querySelectorAll('[data-t]').forEach(e=>en[e.dataset.t]=e.textContent);
+Object.assign(en,{search:'Search stories',all:'All',days:'days to go',day:'day to go',today:'Today',copied:'Link copied',missing:'This story is not available.'});
+const km={stories:'រឿងរ៉ាវ',skyNav:'ព្រឹត្តិការណ៍មេឃ',aboutNav:'អំពីយើង',h1:'ស្វែងយល់ពីចក្រវាល ពីកម្ពុជា',intro:'ប្រហោងខ្មៅ រូបធាតុងងឹត ភពអង្គារ និងសូរ្យគ្រាសធំបន្ទាប់៖ រឿងរ៉ាវអវកាសជាភាសាខ្មែរ និងអង់គ្លេស។',sub:'Subscribe លើ YouTube',read:'អានរឿងរ៉ាវ',latest:'រឿងរ៉ាវថ្មីៗ',none:'រកមិនឃើញទេ។ សូមសាកពាក្យ ឬប្រធានបទផ្សេង។',skyH:'អ្វីដែលត្រូវរង់ចាំមើលលើមេឃ',aboutH:'សំណួរធំៗ ពន្យល់ងាយៗ',about1:'VichDiscovery គឺជាឆាណែល YouTube អំពីអវកាស និងវិទ្យាសាស្ត្រ។ ឆាណែលនេះផលិតវីដេអូឯកសារជាភាសាខ្មែរ និងវីដេអូខ្លី Shorts ជាភាសាអង់គ្លេស។',about2:'រូបភាពត្រូវបានបង្កើតដោយកុំព្យូទ័រ ហើយជាញឹកញាប់មិនតាមមាត្រដ្ឋានពិតទេ។ វីដេអូខ្លះប្រើរូបភាព និងសំឡេងនិទានដោយ AI។ ប្រភពរូបភាព និងទិន្នន័យមាននៅក្រោមវីដេអូនីមួយៗ។',docs:'វីដេអូឯកសារ',back:'ត្រឡប់ទៅរឿងរ៉ាវទាំងអស់',watch:'មើលលើ YouTube',copy:'ចម្លងតំណ',search:'ស្វែងរករឿងរ៉ាវ',all:'ទាំងអស់',days:'ថ្ងៃទៀត',day:'ថ្ងៃទៀត',today:'ថ្ងៃនេះ',copied:'បានចម្លងតំណ',missing:'រឿងនេះមិនមានទេ។'};
+let lang=store.get('vd-lang')||(/^km/.test(navigator.language)?'km':'en');
+const t=k=>(lang==='km'?km:en)[k]||en[k];
+const topics={universe:['Universe','ចក្រវាល'],solar:['Solar System','ប្រព័ន្ធព្រះអាទិត្យ'],sky:['Night sky','មេឃពេលយប់'],missions:['Missions','បេសកកម្មអវកាស']};
+const tp=k=>(topics[k]||topics.universe)[lang==='km'?1:0];
+
+
+/* ---------- pictures ---------- */
+let uid=0;
+const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+const stars=(n,w,h,s)=>{const r=rnd(s);let o='';for(let i=0;i<n;i++){const b=r();o+=`<circle cx="${(r()*w).toFixed(1)}" cy="${(r()*h).toFixed(1)}" r="${(b*b*b*1.7+.4).toFixed(2)}" fill="${b>.85?'#ffd9c8':'#dff3ee'}" opacity="${(.3+r()*.7).toFixed(2)}"/>`}return o};
+const rad=(id,a,x=50,y=50)=>`<radialGradient id="${id}" cx="${x}%" cy="${y}%">${a.map(([o,c,p=1])=>`<stop offset="${o}" stop-color="${c}" stop-opacity="${p}"/>`).join('')}</radialGradient>`;
+const lin=(id,a,v=1)=>`<linearGradient id="${id}" x2="${v?0:1}" y2="${v?1:0}">${a.map(([o,c,p=1])=>`<stop offset="${o}" stop-color="${c}" stop-opacity="${p}"/>`).join('')}</linearGradient>`;
+const streak=(x,y,l,g)=>`<path d="M${x} ${y}l${l} ${-l*.55}l-2 -1.6z" fill="url(#${g})"/><circle cx="${x}" cy="${y}" r="1.8" fill="#fff"/>`;
+const pics={
+hole:i=>`<defs>${lin(i+'a',[[0,'#ffd2a8'],[.35,'#ff6b47'],[1,'#7a1712']])}${lin(i+'b',[[0,'#ff6b47',0],[.3,'#ff8a5c'],[.5,'#fff0dc'],[.7,'#ff8a5c'],[1,'#ff6b47',0]],0)}${rad(i+'c',[[.4,'#c93a22',.6],[1,'#c93a22',0]])}</defs><rect width="400" height="250" fill="#0c0807"/>${stars(80,400,250,7)}<circle cx="215" cy="125" r="150" fill="url(#${i}c)"/><circle cx="215" cy="125" r="77" fill="none" stroke="url(#${i}a)" stroke-width="24"/><circle cx="215" cy="125" r="66" fill="#050202"/><circle cx="215" cy="125" r="67" fill="none" stroke="#ffe3c9" stroke-width="1.6"/><ellipse cx="215" cy="131" rx="200" ry="11" fill="url(#${i}b)"/>`,
+web:i=>{const r=rnd(41),p=[];for(let k=0;k<26;k++)p.push([r()*440-20,r()*290-20]);let s='';p.forEach((a,k)=>p.map((b,j)=>[Math.hypot(a[0]-b[0],a[1]-b[1]),j]).sort((x,y)=>x[0]-y[0]).slice(1,4).forEach(([d,j])=>{const b=p[j];s+=`<path d="M${a}Q${(a[0]+b[0])/2+14} ${(a[1]+b[1])/2-12} ${b}" fill="none" stroke="#4fa7ab" stroke-width="${(3-d/50).toFixed(1)<.6?.6:(3-d/50).toFixed(1)}" opacity=".5"/>`}));return `<defs>${rad(i+'g',[[0,'#fff3e6'],[.25,'#ff9a78',.8],[1,'#2b8b92',0]])}</defs><rect width="400" height="250" fill="#06262c"/>${stars(70,400,250,9)}${s}${p.map((a,k)=>`<circle cx="${a[0]}" cy="${a[1]}" r="${8+k%5*5}" fill="url(#${i}g)"/>`).join('')}`},
+light:i=>`<defs>${rad(i+'s',[[0,'#fff8e4'],[.45,'#ffc27a'],[.62,'#ff6b47',.7],[1,'#ff6b47',0]])}${lin(i+'r',[[0,'#fff0d0',.9],[1,'#fff0d0',.05]],0)}${rad(i+'e',[[0,'#9fe0e2'],[.6,'#2b7f95'],[1,'#0a2c3a']],25)}${rad(i+'j',[[0,'#ffe0c0'],[.6,'#c98763'],[1,'#4a2418']],25)}</defs><rect width="400" height="250" fill="#07191d"/>${stars(90,400,250,3)}<path d="M40 125L400 88V162z" fill="url(#${i}r)" opacity=".45"/><circle cx="20" cy="125" r="135" fill="url(#${i}s)"/><circle cx="196" cy="125" r="13" fill="url(#${i}e)"/><circle cx="282" cy="125" r="34" fill="url(#${i}j)"/><path d="M250 116q32 7 65 0M249 133q33 7 66 0" stroke="#7a3e28" stroke-width="4" fill="none" opacity=".6"/><circle cx="371" cy="125" r="17" fill="url(#${i}e)"/>`,
+mars:i=>`<defs>${rad(i+'m',[[0,'#ffb184'],[.5,'#e2603a'],[.85,'#8d2a18'],[1,'#3a0f0b']],32,34)}${rad(i+'o',[[0,'#fffdf2'],[.7,'#cfd6cd'],[1,'#8fa3a1']],35,35)}<clipPath id="${i}c"><circle cx="265" cy="150" r="118"/></clipPath></defs><rect width="400" height="250" fill="#0a2a31"/>${stars(90,400,250,5)}<circle cx="265" cy="150" r="118" fill="url(#${i}m)"/><g clip-path="url(#${i}c)" fill="#7a2413" opacity=".5"><path d="M150 140q50-28 90-4t80-8 90 10v18q-50 16-90 2t-80 14-90-14z"/><path d="M190 205q50-12 95 6t90-10v14q-60 22-100 8t-85 0z"/><circle cx="222" cy="96" r="9"/><circle cx="300" cy="84" r="6"/></g><path d="M238 40q28-12 56 0-26 9-56 0" fill="#ffe9dc" opacity=".85"/><circle cx="72" cy="66" r="25" fill="url(#${i}o)"/><circle cx="64" cy="60" r="5" fill="#a9b7b2"/><circle cx="80" cy="74" r="6" fill="#a9b7b2"/>`,
+eclipse:i=>{let c='';for(let k=0;k<40;k++){const a=k*Math.PI/20,l=112+(k*37%5)*16;c+=`<path d="M${200+Math.cos(a-.07)*60} ${120+Math.sin(a-.07)*60}L${200+Math.cos(a)*l} ${120+Math.sin(a)*l}L${200+Math.cos(a+.07)*60} ${120+Math.sin(a+.07)*60}z"/>`}return `<defs>${rad(i+'k',[[.3,'#fff'],[.55,'#bfe6e6',.55],[1,'#5aa5ad',0]])}${lin(i+'d',[[0,'#0a2b33'],[.75,'#1d5661'],[1,'#ff8d66']])}</defs><rect width="400" height="250" fill="url(#${i}d)"/>${stars(40,400,170,13)}<circle cx="200" cy="120" r="120" fill="url(#${i}k)"/><g fill="#eafaf7" opacity=".22">${c}</g><circle cx="200" cy="120" r="60" fill="#041013"/><circle cx="242" cy="78" r="7" fill="#fff"/><circle cx="242" cy="78" r="17" fill="#fff" opacity=".25"/><path d="M0 250v-26l58-3 36-19 40 21 50 3 30-34 34 35 48-4 30 6 74-5v26z" fill="#041013"/>`},
+meteors:i=>`<defs>${lin(i+'n',[[0,'#07232a'],[.7,'#1c5a62'],[1,'#ff8d66']])}${lin(i+'t',[[0,'#fff'],[1,'#fff',0]],0)}</defs><rect width="400" height="250" fill="url(#${i}n)"/>${stars(110,400,180,17)}${[[70,110,120],[150,150,150],[215,90,110],[290,140,90],[40,60,70],[120,62,80],[255,190,70]].map(m=>streak(...m,i+'t')).join('')}<path d="M0 250v-32q60-16 120-6t130-2 150 4v36z" fill="#041013"/>${palm(330,222,.55)}${palm(365,226,.4)}`,
+galaxy:i=>{const r=rnd(23);let s='';for(let k=0;k<620;k++){const a=k/620*9,d=8+a*17+(r()-.5)*(10+a*4),q=a+(k%2)*Math.PI;s+=`<circle cx="${(Math.cos(q)*d).toFixed(1)}" cy="${(Math.sin(q)*d*.48).toFixed(1)}" r="${(r()*1.6+.5).toFixed(1)}" fill="${['#8fd8d8','#eef5f0','#ff9a78'][k%3]}" opacity=".8"/>`}return `<defs>${rad(i+'c',[[0,'#fff6e8'],[.3,'#ffb999',.8],[1,'#2b8b92',0]])}</defs><rect width="400" height="250" fill="#07262c"/>${stars(80,400,250,31)}<g transform="translate(200 125) rotate(-22)"><ellipse rx="185" ry="85" fill="url(#${i}c)" opacity=".55"/>${s}<ellipse rx="42" ry="24" fill="url(#${i}c)"/></g>`},
+rocket:i=>`<defs>${lin(i+'n',[[0,'#0a2f37'],[1,'#ff8d66']])}${lin(i+'b',[[0,'#fff'],[.6,'#d5e0dc'],[1,'#7f9a9a']],0)}${lin(i+'f',[[0,'#fff6dc'],[1,'#ff6b47',0]])}</defs><rect width="400" height="250" fill="url(#${i}n)"/>${stars(60,400,140,19)}<path d="M190 168h22l14 82h-50z" fill="url(#${i}f)"/><path d="M184 164V76q2-30 17-46 15 16 17 46v88z" fill="url(#${i}b)"/><path d="M184 128l-17 40h17zM218 128l17 40h-17z" fill="#ff6b47"/><circle cx="201" cy="82" r="8" fill="#0f3239"/><g fill="#eef5f0"><circle cx="150" cy="246" r="30"/><circle cx="195" cy="252" r="34"/><circle cx="245" cy="247" r="31"/><circle cx="105" cy="256" r="24"/><circle cx="290" cy="257" r="25"/></g>`};
+function palm(x,y,s){let l='';for(let k=0;k<15;k++){const a=-215+k*18;l+=`<path d="M0-118l34-5 7 5-7 5z" transform="rotate(${a} 0 -118)"/>`}return `<g transform="translate(${x} ${y}) scale(${s})" fill="#041013"><path d="M-5 8L-3-118H3L6 8z"/><circle cy="-118" r="15"/>${l}</g>`}
+const draw=k=>`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${(pics[k]||pics.galaxy)('g'+(++uid))}</svg>`;
+const cover=p=>/^photos\/[\w-]+\.(jpg|png|webp|gif)$/.test(p.photo||'')?`<img alt="" loading="lazy" src="${p.photo}">`:draw(p.art);
+
+/* hero: meteors over Angkor Wat */
+{const tower=(x,y,w,h)=>{let o='';for(let k=0;k<9;k++){const q=k/9,ww=w*Math.pow(1-q*q,.62);o+=`<path d="M${x-ww/2} ${y-h*.8*q}l${-ww*.05} ${-h*.035}h${ww*1.1}l${-ww*.05} ${h*.035}z"/><rect x="${x-ww*.46}" y="${y-h*.8*(q+1/9)}" width="${ww*.92}" height="${h*.095}"/>`}return o+`<path d="M${x-w*.17} ${y-h*.78}Q${x-w*.1} ${y-h*.9} ${x} ${y-h}Q${x+w*.1} ${y-h*.9} ${x+w*.17} ${y-h*.78}z"/>`};
+const gable=(x,y,w,h)=>`<path d="M${x-w/2} ${y}V${y-h*.5}Q${x-w*.2} ${y-h*.6} ${x} ${y-h}Q${x+w*.2} ${y-h*.6} ${x+w/2} ${y-h*.5}V${y}z"/>`;
+let cols='';for(let x=602;x<1100;x+=11)if(Math.abs(x-850)>38)cols+=`<rect x="${x}" y="545" width="5" height="17"/>`;
+const wat=`<g id="wat">${tower(850,492,78,212)}${tower(752,490,54,128)}${tower(948,490,54,128)}${tower(690,515,42,88)}${tower(1010,515,42,88)}<path d="M720 520l10-34h240l10 34zM650 540l8-26h384l8 26z"/><path d="M584 541q8-13 20-14h492q12 1 20 14v5H584zM584 562h532v14H584z"/>${gable(850,576,64,74)}${gable(790,576,36,48)}${gable(910,576,36,48)}${gable(604,576,36,46)}${gable(1096,576,36,46)}</g>`;
+$('scene').innerHTML=`<defs>${lin('sk',[[0,'#051519'],[.45,'#0c3740'],[.72,'#2a727a'],[.9,'#ff9470'],[1,'#ffb48f']])}${lin('wa',[[0,'#d9775b'],[.3,'#2b6a72'],[1,'#06181c']])}${lin('st',[[0,'#fff'],[1,'#fff',0]],0)}${rad('mw',[[0,'#d8f3ea',.55],[.5,'#7cc3c0',.25],[1,'#7cc3c0',0]])}</defs>
+<rect width="1200" height="580" fill="url(#sk)"/>${stars(330,1200,420,77)}
+<g transform="translate(870 190) rotate(-32)"><ellipse rx="560" ry="95" fill="url(#mw)"/><ellipse rx="400" ry="38" fill="url(#mw)"/></g>
+<g>${[[690,250,210],[905,160,170],[1010,300,150],[610,130,120],[800,110,130]].map(m=>streak(...m,'st')).join('')}</g>
+<path d="M0 580v-32q120-26 260-14t300-6 320 4 320-6v54z" fill="#1c5158"/>
+<g fill="#041013" color="#041013">${wat}</g><g fill="#ff9d79">${cols}</g>
+<path d="M0 580v-14q60-14 150-10t210 2 200 6l640 2v14z" fill="#041013"/>${palm(470,572,1.05)}${palm(520,574,.75)}${palm(1160,572,.95)}${palm(250,572,.7)}
+<rect y="578" width="1200" height="122" fill="url(#wa)"/><use href="#wat" transform="translate(0 1156) scale(1 -1)" fill="#041013" opacity=".5"/>
+<g fill="#ffc3a6" opacity=".45">${[[90,600,130],[300,622,90],[480,598,70],[640,640,150],[930,618,120],[1080,650,90],[170,660,110],[430,676,140],[800,684,100]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="2" rx="1"/>`).join('')}</g>`}
+
+/* ---------- data ---------- */
+let items=[],filter='all',loaded=false;
+const posts=()=>items;
+const pick=(p,k)=>String((lang==='km'?p[k+'k']||p[k+'e']:p[k+'e']||p[k+'k'])||'');
+const months=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];
+const kd=n=>String(n).replace(/\d/g,d=>'០១២៣៤៥៦៧៨៩'[d]);
+const when=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');if(!m)return '';return lang==='km'?`ថ្ងៃទី ${kd(+m[3])} ខែ${months[m[2]-1]} ឆ្នាំ ${kd(m[1])}`:new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})};
+const isoToday=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const events=()=>{const n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+ const g=n>new Date(n.getFullYear(),11,15)?n.getFullYear()+1:n.getFullYear();
+ return [{d:'2027-02-19',id:'mars-2027',e:['Mars at its brightest','Look east after dark for a steady orange light.'],k:['ភពអង្គារភ្លឺបំផុត','មើលទៅទិសខាងកើតពេលមេឃងងឹត រកពន្លឺពណ៌ទឹកក្រូច។']},
+ {d:'2027-08-02',id:'eclipse-2027',e:['Total solar eclipse','Crosses southern Spain, North Africa and the Middle East.'],k:['សូរ្យគ្រាសពេញលេញ','ឆ្លងកាត់ភាគខាងត្បូងអេស្ប៉ាញ អាហ្វ្រិកខាងជើង និងមជ្ឈិមបូព៌ា។']},
+ {d:g+'-12-13',id:'geminids',e:['Geminid meteor shower','Peaks on the nights of December 13 and 14.'],k:['ភ្លៀងផ្កាយ Geminids','ខ្លាំងបំផុតនៅយប់ថ្ងៃទី ១៣ និង ១៤ ខែធ្នូ។']}]
+ .map(x=>{const [y,m,d]=x.d.split('-');return {...x,left:Math.round((new Date(+y,m-1,+d)-t0)/864e5)}}).filter(x=>x.left>=(x.id==='geminids'?-1:0))};
+
+/* ---------- drawing the page ---------- */
+const grid=()=>{const q=$('q').value.trim().toLowerCase();
+ const a=posts().filter(p=>(filter==='all'||p.topic===filter)&&(!q||[p.te,p.tk,p.be,p.bk].join(' ').toLowerCase().includes(q)));
+ const big=[0,4,2][a.length%3];$('grid').innerHTML=a.map((p,i)=>{const s=pick(p,'b').replace(/^##.*$/gm,'').trim().split(/\n\s*\n/)[0];
+  return `<a class="card${i<big?' big':''}" href="#${esc(p.id)}"><span class="pic">${cover(p)}</span><h3>${esc(pick(p,'t'))}</h3><div class="meta">${esc(tp(p.topic))}, ${esc(when(p.date))}</div><p>${esc(s.length>130?s.slice(0,125)+'…':s)}</p></a>`}).join('');
+ $('none').hidden=a.length>0||!loaded};
+const chips=()=>$('chips').innerHTML=['all',...Object.keys(topics)].map(k=>`<button class="chip" id="c-${k}" data-k="${k}" aria-pressed="${k===filter}">${k==='all'?t('all'):tp(k)}</button>`).join('');
+const words=()=>{document.documentElement.lang=lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+ $('lang').textContent=lang==='km'?'English':'ខ្មែរ';$('q').placeholder=t('search');$('q').ariaLabel=t('search');
+ $('events').innerHTML=events().map(x=>{const [h,s]=x[lang==='km'?'k':'e'],n=Math.max(0,x.left);return `<div class="ev"><b>${lang==='km'?kd(n):n}</b>${n===0?t('today'):n===1?t('day'):t('days')}<h3><a href="#${x.id}">${h}</a></h3><time datetime="${x.d}">${when(x.d)}</time><p>${s}</p></div>`}).join('');
+ chips();grid()};
+let shown=null;
+const route=()=>{const h=decodeURIComponent(location.hash.slice(1)),p=posts().find(x=>x.id===h),lost=!p&&!!h&&!['top','stories','sky','about'].includes(h);
+ $('home').hidden=!!(p||lost);$('post').hidden=!(p||lost);
+ if(p||lost){$('cover').innerHTML=p?cover(p):draw('galaxy');$('pt').textContent=p?pick(p,'t'):loaded?t('missing'):'…';
+  $('pm').textContent=p?tp(p.topic)+', '+when(p.date):'';
+  $('body').innerHTML=p?pick(p,'b').split(/\n/).map(l=>l.trim()).filter(Boolean).map(l=>l.startsWith('## ')?`<h2>${esc(l.slice(3))}</h2>`:`<p>${esc(l).replace(/https:\/\/[^\s<]+/g,u=>`<a href="${u}">${u}</a>`)}</p>`).join(''):'';
+  const ok=p&&/^[\w-]{11}$/.test(p.yt||'');$('watch').hidden=!ok;$('video').hidden=!ok;
+  if(ok&&$('video').dataset.v!==p.yt)$('video').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${p.yt}" title="${esc(pick(p,'t'))}" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  if(!ok)$('video').innerHTML='';$('video').dataset.v=ok?p.yt:'';if(ok)$('watch').href='https://www.youtube.com/watch?v='+p.yt;
+  $('copy').hidden=!p;if(shown!==h)scrollTo({top:0,behavior:'instant'});shown=h}
+ else{const was=shown;shown=null;$('video').innerHTML='';$('video').dataset.v='';if(was&&h)$(h)?.scrollIntoView({behavior:'instant'});else if(was||h==='top')scrollTo({top:0,behavior:was?'instant':'auto'})}};
+const all=()=>{words();route()};
+$('lang').onclick=()=>{lang=lang==='km'?'en':'km';store.set('vd-lang',lang);all()};
+$('q').oninput=grid;
+$('chips').onclick=e=>{const k=e.target.dataset.k;if(k){filter=k;chips();grid();$('c-'+k).focus()}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('copy').textContent=t('copied');setTimeout(()=>$('copy').textContent=t('copy'),1800)}catch{}};
+addEventListener('hashchange',route);
+
+words();route();
+fetch('posts.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{items=a}).catch(()=>{}).finally(()=>{loaded=true;grid();route()});
+}
+</script>
+</body>
+</html>
